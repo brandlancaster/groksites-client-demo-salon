@@ -1,0 +1,32 @@
+name: unpack-binaries
+on:
+  push:
+    paths:
+      - binaries-a.tar.b64
+      - binaries-b.tar.b64
+      - binaries-c.tar.b64
+      - .github/workflows/unpack-binaries.yml
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode binaries, commit, and remove unpack files
+        run: |
+          set -euo pipefail
+          for part in binaries-a.tar.b64 binaries-b.tar.b64 binaries-c.tar.b64; do
+            if [ -f "$part" ]; then
+              base64 -d "$part" | tar -xf -
+              rm -f "$part"
+            fi
+          done
+          rm -f .github/workflows/unpack-binaries.yml
+          git config user.name "GSBuilder"
+          git config user.email "builder@groksites.com"
+          git add images og-image.jpg
+          git add -u
+          git status
+          git commit -m "Add image binaries and remove unpack workflow."
+          git push
