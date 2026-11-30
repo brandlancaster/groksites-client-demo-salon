@@ -33,7 +33,7 @@ Preview locally: `python3 -m http.server 8993` then open http://127.0.0.1:8993/
 - **Colors:** change the CSS variables at the top of `styles.css` (`--ivory`, `--rose-deep`, `--gold`, and the rest).
 - **Copy and hours:** edit the HTML page where the text appears. Hours are marked “Sample hours” on Home and About.
 - **Menu and prices:** edit the lists in `services.html` and the `SERVICES` array in `script.js` (used by the booking widget). Keep the “Sample menu and prices” notice unless a live client has confirmed real prices.
-- **Address, phone, email:** replace `14 Garden Walk`, `(555) 555-0163`, and `hello@pellora.example.com` on `about.html` and in the footer of every page. Phone is a `tel:+15555550163` link.
+- **Address, phone, email:** replace `14 Garden Walk`, `(555) 555-0129`, and `hello@pellora.example.com` on `about.html` and in the footer of every page. Phone is a `tel:+15555550129` link.
 - **Photos:** replace files in `images/` (keep the same filenames, or update the `src` attributes). Prefer compressed WebP.
 - **Contact, gift-card, and booking forms:** they are static. `script.js` shows a sample confirmation and sends nothing. Connect a form service or a scheduler such as Vagaro or Square Appointments before a real launch.
 - **Fonts:** [Italiana](https://fonts.google.com/specimen/Italiana) for headings and [Manrope](https://fonts.google.com/specimen/Manrope) for body text, loaded from Google Fonts in each HTML file.
